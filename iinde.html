@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>JS Bin</title>
+		<style>
+			form {
+				display: flex;
+				flex-direction: column;
+				gap: 24px;
+			}
+
+			dialog {
+				border: none;
+				border-radius: 24px;
+			}
+
+			dialog::backdrop {
+				background-color: rgba(255, 0, 0, 0.4);
+			}
+		</style>
+	</head>
+	<body>
+		<h2 id="prenom"></h2>
+		<h2 id="nom"></h2>
+
+		<button id="openmodal">Afficher la modal</button>
+
+		<dialog>
+			<button id="close">X</button>
+			<form id="contact">
+				<label>
+					Prenom
+					<input name="firstname" placeholder="Toto" />
+				</label>
+				<label>
+					Nom
+					<input name="lastname" placeholder="tutu" />
+				</label>
+				<button>Envoyer</button>
+			</form>
+		</dialog>
+
+		<script>
+			const $form = document.querySelector("#contact");
+			const $prenom = document.querySelector("#prenom");
+			const $nom = document.querySelector("#nom");
+			const $button = document.querySelector("#openmodal");
+			const $dialog = document.querySelector("dialog");
+			const $buttonClose = document.querySelector("#close");
+
+			$buttonClose.addEventListener("click", () => {
+				$dialog.close();
+			});
+
+			$button.addEventListener("click", () => {
+				$dialog.showModal();
+			});
+
+			$form.addEventListener("submit", (e) => {
+				e.preventDefault();
+
+				const data = new FormData(e.currentTarget);
+
+				const firstname = data.get("firstname");
+				const lastname = data.get("lastname");
+
+				$prenom.textContent = firstname;
+				$nom.textContent = lastname;
+			});
+		</script>
+	</body>
+</html>

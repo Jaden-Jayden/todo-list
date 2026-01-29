@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<section class="">
+			<h2 id="prenom"></h2>
+			<h2 id="nom"></h2>
+		</section>
+		<button id="openmodal">Afficher la modal</button>
+		<dialog>
+			<div class="closea">
+				<div class="a">Ajouter une tâche</div>
+				<button class="close" id="close">X</button>
+			</div>
+			<form id="contact">
+				<label class="box1">
+					Ajouter une tâche
+					<input name="firstname" placeholder="Toto" />
+				</label>
+				<label>
+					Nom
+					<section>
+						<div class="box2">
+							<input type="checkbox" name="" id="" />
+							Longue
+						</div>
+						<div class="box3">
+							<input type="checkbox" name="" id="" />
+							Courte
+						</div>
+					</section>
+				</label>
+				<button>Ajouter une tâche</button>
+			</form>
+		</dialog>
+
+		<script>
+			const $form = document.querySelector("#contact");
+			const $prenom = document.querySelector("#prenom");
+			const $nom = document.querySelector("#nom");
+			const $button = document.querySelector("#openmodal");
+			const $dialog = document.querySelector("dialog");
+			const $buttonClose = document.querySelector("#close");
+
+			$buttonClose.addEventListener("click", () => {
+				$dialog.close();
+			});
+
+			$button.addEventListener("click", () => {
+				$dialog.showModal();
+			});
+
+			$form.addEventListener("submit", (e) => {
+				e.preventDefault();
+
+				const data = new FormData(e.currentTarget);
+
+				const firstname = data.get("firstname");
+				const lastname = data.get("lastname");
+
+				$prenom.textContent = firstname;
+				$nom.textContent = lastname;
+			});
+		</script>
+	</body>
+</html>
